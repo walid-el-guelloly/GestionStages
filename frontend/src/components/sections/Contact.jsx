@@ -1,43 +1,109 @@
 import React from "react";
-import { Mail, MessageSquare, User } from "lucide-react";
+import {
+  Mail,
+  MessageSquare,
+  User,
+  Headphones,
+  Users,
+  FileText,
+  Clock,
+} from "lucide-react";
 
 const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Pour l’instant on ne fait que bloquer le rechargement.
-    // On branchera ça plus tard sur le backend (Laravel) si besoin.
+    // On branchera plus tard sur le backend (Laravel).
   };
 
   return (
     <section id="contact" className="mt-24">
       <div className="grid gap-10 md:grid-cols-2 md:items-start">
-        {/* Texte explicatif */}
+        {/* Colonne gauche : texte plus pro / moderne */}
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
-            Contact & Support
+          {/* Petit badge en haut */}
+          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-medium text-primary">
+            <Headphones className="h-3 w-3" />
+            <span>Academic support</span>
+          </div>
+
+          <h2 className="mt-3 text-2xl font-bold text-slate-900">
+            Contact &amp; Support
           </h2>
           <p className="mt-3 text-sm text-slate-500">
-            If you have questions about internship procedures, documentation, or
-            platform access, our academic support team is here to help.
+            Our support team helps students, supervisors, and administrators
+            with internship procedures, documentation, and platform access.
           </p>
 
-          <ul className="mt-5 space-y-3 text-sm text-slate-600">
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 h-2 w-2 rounded-full bg-primary" />
-              Guidance for students on internship declarations and reports.
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 h-2 w-2 rounded-full bg-primary" />
-              Administrative help for document requests and approvals.
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="mt-0.5 h-2 w-2 rounded-full bg-primary" />
-              Technical support for accessing and using the Stagia platform.
-            </li>
-          </ul>
+          {/* “3 piliers” avec icônes */}
+          <div className="mt-6 space-y-4 text-sm text-slate-600">
+            <div className="flex gap-3">
+              <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <Users className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-medium">Student guidance</div>
+                <p className="text-xs text-slate-500">
+                  Orientation for internship declaration, journal writing, and
+                  final report submission.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <FileText className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-medium">Administrative support</div>
+                <p className="text-xs text-slate-500">
+                  Help with official documents, internship agreements, and
+                  validation workflows.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-primary">
+                <MessageSquare className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-medium">Technical assistance</div>
+                <p className="text-xs text-slate-500">
+                  Support for accessing the Stagia platform and using all
+                  features efficiently.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Infos pratiques : horaires et email */}
+          <div className="mt-6 grid gap-3 text-xs text-slate-600 sm:grid-cols-2">
+            <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-sm shadow-slate-200">
+              <Clock className="h-4 w-4 text-primary" />
+              <div>
+                <div className="font-medium text-slate-800">
+                  Office hours
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  Mon–Fri · 09:00–17:00
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-sm shadow-slate-200">
+              <Mail className="h-4 w-4 text-primary" />
+              <div>
+                <div className="font-medium text-slate-800">
+                  Support email
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  support@stagia.edu
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Formulaire de contact */}
+        {/* Colonne droite : formulaire (on garde la base mais léger polish) */}
         <div className="rounded-2xl bg-white p-6 shadow-sm shadow-slate-200">
           <h3 className="text-base font-semibold text-slate-900">
             Send us a message

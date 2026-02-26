@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../components/layout/Header";
 import Hero from "../components/sections/Hero";
 import Features from "../components/sections/Features";
@@ -19,6 +19,33 @@ const LandingPage = () => {
       });
     }
   };
+
+  // Logique de détection de section active lors du défilement
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["home", "features", "contact"];
+      const scrollPosition = window.scrollY + 100; // Offset pour une meilleure détection
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Vérification initiale
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-slate-100 text-slate-900">

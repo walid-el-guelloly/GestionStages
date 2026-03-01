@@ -9,6 +9,10 @@ class Stage extends Model
 {
     use HasFactory;
 
+    public const STATUS_DECLARE  = 'declare';
+    public const STATUS_EN_COURS = 'en_cours';
+    public const STATUS_TERMINE  = 'termine';
+
     protected $fillable = [
         'user_id',
         'encadrant_id',

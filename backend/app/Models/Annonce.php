@@ -14,6 +14,7 @@ class Annonce extends Model
         'filiere_id',
         'titre',
         'contenu',
+        'link',
         'type',
         'published_at',
     ];

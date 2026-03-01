@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class AnnonceController extends Controller
 {
-    // GET /api/annonces
+    // GET /api/annonces (avec pagination)
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -20,23 +20,20 @@ class AnnonceController extends Controller
             ->orderByDesc('created_at');
 
         if ($role === 'admin') {
-            // Admin voit toutes les annonces
-            $annonces = $query->get();
+            // Pas de filtre supplémentaire
         } elseif (in_array($role, ['encadrant', 'stagiaire'], true)) {
-            // Encadrant / stagiaire voient :
-            // - annonces globales (filiere_id null)
-            // - annonces de leur filière
             $filiereId = $user->filiere_id;
 
-            $annonces = $query
-                ->where(function ($q) use ($filiereId) {
-                    $q->whereNull('filiere_id')
-                        ->orWhere('filiere_id', $filiereId);
-                })
-                ->get();
+            $query->where(function ($q) use ($filiereId) {
+                $q->whereNull('filiere_id')
+                    ->orWhere('filiere_id', $filiereId);
+            });
         } else {
             return response()->json(['message' => 'Forbidden'], 403);
         }
+
+        // Pagination (5 annonces par page, paramètre ?page=1,2,3,...)
+        $annonces = $query->paginate(5);
 
         return response()->json($annonces);
     }
@@ -54,12 +51,11 @@ class AnnonceController extends Controller
         $validated = $request->validate([
             'titre'      => ['required', 'string', 'max:255'],
             'contenu'    => ['required', 'string'],
+            'link'       => ['nullable', 'url', 'max:512'],
             'filiere_id' => ['nullable', 'exists:filieres,id'],
             'type'       => ['nullable', 'in:institutionnelle,filiere'],
         ]);
 
-        // Si filiere_id null -> annonce institutionnelle (globale)
-        // Sinon -> annonce de filière
         if (! isset($validated['type'])) {
             $validated['type'] = isset($validated['filiere_id'])
                 ? 'filiere'
@@ -71,6 +67,7 @@ class AnnonceController extends Controller
             'filiere_id'   => $validated['filiere_id'] ?? null,
             'titre'        => $validated['titre'],
             'contenu'      => $validated['contenu'],
+            'link'         => $validated['link'] ?? null,
             'type'         => $validated['type'],
             'published_at' => now(),
         ]);
@@ -79,12 +76,13 @@ class AnnonceController extends Controller
 
         return response()->json($annonce, 201);
     }
-     public function update(Request $request, Annonce $annonce): JsonResponse
+
+    // PUT /api/annonces/{annonce}
+    public function update(Request $request, Annonce $annonce): JsonResponse
     {
         $user = $request->user();
         $role = $user->role?->slug;
 
-        // Admin peut tout modifier ; encadrant seulement ses propres annonces
         if ($role !== 'admin' && $annonce->user_id !== $user->id) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
@@ -92,11 +90,11 @@ class AnnonceController extends Controller
         $validated = $request->validate([
             'titre'      => ['sometimes', 'required', 'string', 'max:255'],
             'contenu'    => ['sometimes', 'required', 'string'],
+            'link'       => ['nullable', 'url', 'max:512'],
             'filiere_id' => ['nullable', 'exists:filieres,id'],
             'type'       => ['nullable', 'in:institutionnelle,filiere'],
         ]);
 
-        // Si on change la filière, ajuster le type
         if (array_key_exists('filiere_id', $validated)) {
             $validated['type'] = $validated['filiere_id'] === null
                 ? 'institutionnelle'
@@ -117,7 +115,6 @@ class AnnonceController extends Controller
         $user = $request->user();
         $role = $user->role?->slug;
 
-        // Admin peut tout supprimer ; encadrant seulement ses propres annonces
         if ($role !== 'admin' && $annonce->user_id !== $user->id) {
             return response()->json(['message' => 'Forbidden'], 403);
         }

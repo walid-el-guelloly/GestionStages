@@ -71,6 +71,13 @@ const Header = ({ activeSection = null, onNavigate }) => {
           </button>
 
           <button
+            onClick={() => navigate("/register")}
+            className="hidden rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition hover:-translate-y-[1px] hover:border-primary hover:text-primary md:inline-flex"
+          >
+            Register
+          </button>
+
+          <button
             onClick={() => navigate("/login")}
             className="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition hover:-translate-y-[1px] hover:border-primary hover:text-primary"
           >
